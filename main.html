@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海外出團手帖 - 正式行程</title>
+    <style>
+        /* --- 全局樣式與日系配色 --- */
+        :root {
+            --bg-color: #F9F9F7;
+            --card-bg: #FFFFFF;
+            --primary-color: #E87A5D;
+            --text-color: #333333;
+            --text-muted: #767676;
+            --border-color: #EAEAEA;
+            --accent-bg: #F1ECE6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px 16px 60px 16px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px dashed var(--primary-color);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 22px;
+            color: var(--primary-color);
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .logout-btn {
+            position: absolute;
+            right: 0;
+            top: 24px;
+            background: none;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--accent-bg);
+            padding-bottom: 6px;
+        }
+
+        .welcome-msg {
+            font-size: 14px;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        /* --- 互動行李清單 --- */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .checklist-item:last-child { border-bottom: none; }
+
+        .checklist-item input {
+            margin-right: 12px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-color);
+        }
+
+        .checklist-item.checked span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* --- 10天頁籤切換樣式 --- */
+        .tabs-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tabs-container::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            flex: 0 0 auto;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            border-color: var(--primary-color);
+        }
+
+        .day-content { display: none; }
+        .day-content.active { display: block; }
+
+        /* --- 時間軸樣式 --- */
+        .timeline { position: relative; padding-left: 18px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 2px; background: var(--accent-bg);
+        }
+        .timeline-item { position: relative; margin-bottom: 18px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -18px; top: 6px; width: 6px; height: 6px;
+            border-radius: 50%; background: var(--primary-color); border: 2px solid var(--card-bg); box-shadow: 0 0 0 2px var(--accent-bg);
+        }
+        .time-location { font-size: 12px; font-weight: bold; color: var(--primary-color); }
+        .location-tag { color: var(--text-muted); font-weight: normal; margin-left: 6px; }
+        .event { font-size: 14px; font-weight: 500; margin-top: 2px; }
+        .event-detail { font-size: 13px; color: var(--text-muted); margin-top: 4px; background: var(--bg-color); padding: 8px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <h1>旅之手帖</h1>
+            <p>2026 海外出團 10 日手冊</p>
+            <button class="logout-btn" onclick="logout()">登出</button>
+        </header>
+
+        <section>
+            <h2>🎒 專屬個人行李檢查</h2>
+            <div class="welcome-msg" id="welcome-message">載入中...</div>
+            <div id="checklist-container"></div>
+        </section>
+
+        <section>
+            <h2>📅 10 日詳細行程</h2>
+            
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchDay(0)">06/30 啟程</button>
+                <button class="tab-btn" onclick="switchDay(1)">07/01 D1</button>
+                <button class="tab-btn" onclick="switchDay(2)">D2</button>
+                <button class="tab-btn" onclick="switchDay(3)">D3</button>
+                <button class="tab-btn" onclick="switchDay(4)">D4</button>
+                <button class="tab-btn" onclick="switchDay(5)">D5</button>
+                <button class="tab-btn" onclick="switchDay(6)">D6</button>
+                <button class="tab-btn" onclick="switchDay(7)">D7</button>
+                <button class="tab-btn" onclick="switchDay(8)">D8</button>
+                <button class="tab-btn" onclick="switchDay(9)">D9-10</button>
+            </div>
+
+            <div id="schedule-contents">
+                <div class="day-content active">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time-location">08:14 - 10:52</div>
+                            <div class="event">花蓮出發：臺鐵自強(3000) 211車次</div>
+                            <div class="event-detail">夥伴各自前往或於臺北火車站集合。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time-location">11:15 - 11:51 <span class="location-tag">📍 臺北火車站</span></div>
+                            <div class="event">搭乘桃園捷運前往機場第一航廈</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time-location">11:51 - 12:10 <span class="location-tag">📍 桃園國際機場 第一航廈</span></div>
+                            <div class="event">全體集合與搭機</div>
+                            <div class="event-detail">準備搭機前往吉隆坡，下榻機場周圍住宿。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time-location">上午 <span class="location-tag">📍 吉隆坡</span></div>
+                            <div class="event">起床集合與交通</div>
+                            <div class="event-detail">前往吉隆坡國際機場，搭機前往山打根。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time-location">中午 <span class="location-tag">📍 山打根</span></div>
+                            <div class="event">午餐與民宿入住</div>
+                            <div class="event-detail">當地民宿放置行李、入住。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time-location">下午 <span class="location-tag">📍 無國籍學習中心</span></div>
+                            <div class="event">搭車前往無國籍學習中心</div>
+                            <div class="event-detail">正式展開交流行程。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 2 天行程編輯中...</p></div>
+                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 3 天行程編輯中...</p></div>
+                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 4 天行程編輯中...</p></div>
+                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 5 天行程編輯中...</p></div>
+                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 6 天行程編輯中...</p></div>
+                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 7 天行程編輯中...</p></div>
+                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 8 天行程編輯中...</p></div>
+                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 9-10 天行程編輯中...</p></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // 1. 資料庫設定
+        const memberChecklists = {
+            "Bubble": ["傳播系試教教具", "腳架與相機", "個人筆電", "常備胃藥"],
+            "阿瑋": ["資管系簡報記憶卡", "延長線2條", "布衛生棉範本", "防蚊液"],
+            "藍莓,Blueberry,blueberry": ["華語與手語圖卡", "哨子", "小禮物（幼兒試教用）", "急救包"],
+            "米血,Michelle,michelle": ["愛玉子材料與容器", "女用衛教講義", "潤餅講解海報", "防曬乳"]
+        };
+        const commonItems = ["護照", "手機與行動電源", "換洗衣物與舒適步鞋", "萬國轉接頭"];
+
+        // 2. 驗證登入狀態並加載專屬清單
+        window.onload = function() {
+            const currentMember = localStorage.getItem('tour_member_name');
+            
+            // 安全性檢查：如果沒登入過，強制退回登入頁
+            if (!currentMember) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('welcome-message').innerText = `🌸 歡迎，${currentMember}！這是你的個人清單：`;
+            
+            const container = document.getElementById('checklist-container');
+            const fullList = [...commonItems, ...(memberChecklists[currentMember] || [])];
+            
+            let htmlContent = "";
+            fullList.forEach(item => {
+                htmlContent += `
+                    <div class="checklist-item" onclick="toggleItem(this)">
+                        <input type="checkbox">
+                        <span>${item}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = htmlContent;
+        };
+
+        // 3. 登出功能
+        function logout() {
+            localStorage.removeItem('tour_member_name');
+            window.location.href = 'index.html';
+        }
+
+        // 4. 其他頁面切換控制
+        function toggleItem(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            if (event.target !== checkbox) { checkbox.checked = !checkbox.checked; }
+            if (checkbox.checked) { element.classList.add('checked'); } 
+            else { element.classList.remove('checked'); }
+        }
+
+        function switchDay(index) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.day-content');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            buttons[index].classList.add('active');
+            contents[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

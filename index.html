@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 2026 點亮希望志工隊 </title>
+    <style>
+        :root {
+            --bg-color: #F9F9F7;
+            --card-bg: #FFFFFF;
+            --primary-color: #E87A5D;
+            --text-color: #333333;
+            --border-color: #EAEAEA;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 30px 24px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 13px;
+            color: #767676;
+            margin-bottom: 24px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 16px;
+            outline: none;
+            text-align: center;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h1>旅之手帖</h1>
+        <p>2026 海外出團手冊</p>
+        
+        <input type="text" id="name-input" placeholder="請輸入你的團員暱稱">
+        <button onclick="checkLogin()">進入手冊</button>
+    </div>
+
+    <script>
+        // 允許登入的團員名單清單（用來做前端防錯驗證）
+        const validMembers = ["Bubble", "阿瑋", "藍莓,Blueberry,blueberry", "米血,Michelle,michelle"];
+
+        function checkLogin() {
+            const name = document.getElementById('name-input').value.trim();
+            
+            if (name === "") {
+                alert("請輸入暱稱密碼喔！");
+                return;
+            }
+
+            if (validMembers.includes(name)) {
+                // 將暱稱存在瀏覽器的 localStorage 中
+                localStorage.setItem('tour_member_name', name);
+                // 跳轉到主內容網頁
+                window.location.href = 'main.html';
+            } else {
+                alert("找不到這個暱稱，請重新輸入");
+            }
+        }
+
+        // 如果之前已經登入過，自動跳轉到主頁
+        if (localStorage.getItem('tour_member_name')) {
+            window.location.href = 'main.html';
+        }
+    </script>
+</body>
+</html>
