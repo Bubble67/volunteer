@@ -2,306 +2,248 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>海外出團手帖 - 正式行程</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>行動手冊內容 | 慈濟大學山打根志工隊</title>
     <style>
-        /* --- 全局樣式與日系配色 --- */
         :root {
-            --bg-color: #F9F9F7;
+            --bg-color: #F8F9FA;
             --card-bg: #FFFFFF;
-            --primary-color: #E87A5D;
-            --text-color: #333333;
-            --text-muted: #767676;
-            --border-color: #EAEAEA;
-            --accent-bg: #F1ECE6;
+            --text-main: #212529;
+            --text-muted: #6C757D;
+            --accent-color: #495057;
+            --border-color: #DEE2E6;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Microsoft JhengHei", sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.5; padding: 12px 12px 30px 12px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        
+        /* 頂部列 */
+        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 4px 0; }
+        h1 { font-size: 1.15rem; font-weight: 700; }
+        .user-info { display: flex; align-items: center; gap: 8px; }
+        .user-badge { background: #E9ECEF; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px; font-weight: 600; color: #495057; }
+        .logout-btn { font-size: 0.75rem; color: #DC3545; text-decoration: none; cursor: pointer; border: 1px solid #F8D7DA; padding: 2px 6px; border-radius: 4px; background: #FFF; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            padding: 20px 16px 60px 16px;
-        }
+        /* 看版區塊 */
+        .section-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+        .section-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-color); }
 
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
-        }
+        /* 個人資訊區樣式 */
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .info-item { font-size: 0.9rem; color: #333; }
+        .info-item.full-width { grid-column: span 2; }
+        .info-item strong { color: var(--text-muted); display: block; font-size: 0.75rem; margin-bottom: 2px; text-transform: uppercase; }
+        .download-link { display: inline-block; background: #212529; color: #FFF; text-decoration: none; padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; margin-top: 6px; }
 
-        header {
-            text-align: center;
-            padding: 20px 0;
-            border-bottom: 1px dashed var(--primary-color);
-            margin-bottom: 20px;
-            position: relative;
-        }
+        /* 聯絡資訊區樣式 */
+        .contact-list { list-style: none; }
+        .contact-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #F1F3F5; }
+        .contact-row:last-child { border: none; }
+        .contact-meta { display: flex; flex-direction: column; }
+        .contact-name { font-size: 0.9rem; font-weight: 600; }
+        .contact-phone { font-size: 0.8rem; color: var(--text-muted); }
+        .call-btn { background: #FFF; border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 6px; text-decoration: none; color: var(--text-main); font-size: 0.8rem; font-weight: 600; }
+        .call-btn:active { background: #F8F9FA; }
 
-        header h1 {
-            font-size: 22px;
-            color: var(--primary-color);
-            font-weight: 500;
-            letter-spacing: 2px;
-        }
+        /* 行程滾動 */
+        .date-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; -webkit-overflow-scrolling: touch; }
+        .date-scroll::-webkit-scrollbar { display: none; }
+        .date-btn { background: #FFF; border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 6px; white-space: nowrap; font-size: 0.8rem; cursor: pointer; }
+        .date-btn.active { background: var(--accent-color); color: #FFF; border-color: var(--accent-color); }
+        .itinerary-item { font-size: 0.9rem; margin-bottom: 8px; padding-left: 10px; border-left: 3px solid #CED4DA; color: #333; }
+        .location-tag { display: inline-block; background: #E9ECEF; font-size: 0.75rem; padding: 3px 8px; border-radius: 4px; margin-top: 6px; }
 
-        .logout-btn {
-            position: absolute;
-            right: 0;
-            top: 24px;
-            background: none;
-            border: 1px solid var(--primary-color);
-            color: var(--primary-color);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            cursor: pointer;
-        }
-
-        section {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-            border: 1px solid var(--border-color);
-        }
-
-        h2 {
-            font-size: 16px;
-            color: var(--primary-color);
-            margin-bottom: 14px;
-            border-bottom: 2px solid var(--accent-bg);
-            padding-bottom: 6px;
-        }
-
-        .welcome-msg {
-            font-size: 14px;
-            color: var(--primary-color);
-            margin-bottom: 12px;
-            font-weight: bold;
-        }
-
-        /* --- 互動行李清單 --- */
-        .checklist-item {
-            display: flex;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border-color);
-            cursor: pointer;
-        }
-
-        .checklist-item:last-child { border-bottom: none; }
-
-        .checklist-item input {
-            margin-right: 12px;
-            width: 16px;
-            height: 16px;
-            accent-color: var(--primary-color);
-        }
-
-        .checklist-item.checked span {
-            text-decoration: line-through;
-            color: var(--text-muted);
-        }
-
-        /* --- 10天頁籤切換樣式 --- */
-        .tabs-container {
-            display: flex;
-            overflow-x: auto;
-            gap: 8px;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .tabs-container::-webkit-scrollbar { display: none; }
-
-        .tab-btn {
-            flex: 0 0 auto;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        .tab-btn.active {
-            background-color: var(--primary-color);
-            color: #FFFFFF;
-            border-color: var(--primary-color);
-        }
-
-        .day-content { display: none; }
-        .day-content.active { display: block; }
-
-        /* --- 時間軸樣式 --- */
-        .timeline { position: relative; padding-left: 18px; }
-        .timeline::before {
-            content: ''; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 2px; background: var(--accent-bg);
-        }
-        .timeline-item { position: relative; margin-bottom: 18px; }
-        .timeline-item::before {
-            content: ''; position: absolute; left: -18px; top: 6px; width: 6px; height: 6px;
-            border-radius: 50%; background: var(--primary-color); border: 2px solid var(--card-bg); box-shadow: 0 0 0 2px var(--accent-bg);
-        }
-        .time-location { font-size: 12px; font-weight: bold; color: var(--primary-color); }
-        .location-tag { color: var(--text-muted); font-weight: normal; margin-left: 6px; }
-        .event { font-size: 14px; font-weight: 500; margin-top: 2px; }
-        .event-detail { font-size: 13px; color: var(--text-muted); margin-top: 4px; background: var(--bg-color); padding: 8px; border-radius: 6px; }
+        /* 檢查表 */
+        .check-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; padding: 10px 0; border-bottom: 1px solid #F1F3F5; cursor: pointer; }
+        .check-item:last-child { border: none; }
+        .check-item input { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        
-        <header>
-            <h1>旅之手帖</h1>
-            <p>2026 海外出團 10 日手冊</p>
-            <button class="logout-btn" onclick="logout()">登出</button>
-        </header>
-
-        <section>
-            <h2>🎒 專屬個人行李檢查</h2>
-            <div class="welcome-msg" id="welcome-message">載入中...</div>
-            <div id="checklist-container"></div>
-        </section>
-
-        <section>
-            <h2>📅 10 日詳細行程</h2>
-            
-            <div class="tabs-container">
-                <button class="tab-btn active" onclick="switchDay(0)">06/30 啟程</button>
-                <button class="tab-btn" onclick="switchDay(1)">07/01 D1</button>
-                <button class="tab-btn" onclick="switchDay(2)">D2</button>
-                <button class="tab-btn" onclick="switchDay(3)">D3</button>
-                <button class="tab-btn" onclick="switchDay(4)">D4</button>
-                <button class="tab-btn" onclick="switchDay(5)">D5</button>
-                <button class="tab-btn" onclick="switchDay(6)">D6</button>
-                <button class="tab-btn" onclick="switchDay(7)">D7</button>
-                <button class="tab-btn" onclick="switchDay(8)">D8</button>
-                <button class="tab-btn" onclick="switchDay(9)">D9-10</button>
-            </div>
-
-            <div id="schedule-contents">
-                <div class="day-content active">
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="time-location">08:14 - 10:52</div>
-                            <div class="event">花蓮出發：臺鐵自強(3000) 211車次</div>
-                            <div class="event-detail">夥伴各自前往或於臺北火車站集合。</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time-location">11:15 - 11:51 <span class="location-tag">📍 臺北火車站</span></div>
-                            <div class="event">搭乘桃園捷運前往機場第一航廈</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time-location">11:51 - 12:10 <span class="location-tag">📍 桃園國際機場 第一航廈</span></div>
-                            <div class="event">全體集合與搭機</div>
-                            <div class="event-detail">準備搭機前往吉隆坡，下榻機場周圍住宿。</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="day-content">
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="time-location">上午 <span class="location-tag">📍 吉隆坡</span></div>
-                            <div class="event">起床集合與交通</div>
-                            <div class="event-detail">前往吉隆坡國際機場，搭機前往山打根。</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time-location">中午 <span class="location-tag">📍 山打根</span></div>
-                            <div class="event">午餐與民宿入住</div>
-                            <div class="event-detail">當地民宿放置行李、入住。</div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="time-location">下午 <span class="location-tag">📍 無國籍學習中心</span></div>
-                            <div class="event">搭車前往無國籍學習中心</div>
-                            <div class="event-detail">正式展開交流行程。</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 2 天行程編輯中...</p></div>
-                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 3 天行程編輯中...</p></div>
-                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 4 天行程編輯中...</p></div>
-                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 5 天行程編輯中...</p></div>
-                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 6 天行程編輯中...</p></div>
-                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 7 天行程編輯中...</p></div>
-                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 8 天行程編輯中...</p></div>
-                <div class="day-content"><p style="color:var(--text-muted); font-size:14px;">第 9-10 天行程編輯中...</p></div>
-            </div>
-        </section>
-
+<div class="container">
+    <div class="header-bar">
+        <h1>山打根行動手冊</h1>
+        <div class="user-info">
+            <span class="user-badge" id="userNameBadge">載入中...</span>
+            <span class="logout-btn" onclick="handleLogout()">登出</span>
+        </div>
     </div>
 
-    <script>
-        // 1. 資料庫設定
-        const memberChecklists = {
-            "Bubble": ["傳播系試教教具", "腳架與相機", "個人筆電", "常備胃藥"],
-            "阿瑋": ["資管系簡報記憶卡", "延長線2條", "布衛生棉範本", "防蚊液"],
-            "藍莓,Blueberry,blueberry": ["華語與手語圖卡", "哨子", "小禮物（幼兒試教用）", "急救包"],
-            "米血,Michelle,michelle": ["愛玉子材料與容器", "女用衛教講義", "潤餅講解海報", "防曬乳"]
-        };
-        const commonItems = ["護照", "手機與行動電源", "換洗衣物與舒適步鞋", "萬國轉接頭"];
+    <div class="section-box">
+        <div class="section-title">👤 個人資訊看板 · Personal</div>
+        <div class="info-grid" id="personalInfoGrid"></div>
+    </div>
 
-        // 2. 驗證登入狀態並加載專屬清單
-        window.onload = function() {
-            const currentMember = localStorage.getItem('tour_member_name');
-            
-            // 安全性檢查：如果沒登入過，強制退回登入頁
-            if (!currentMember) {
-                window.location.href = 'index.html';
-                return;
-            }
+    <div class="section-box">
+        <div class="section-title">📞 隨隊與在地聯絡資訊 · Contacts</div>
+        <ul class="contact-list">
+            <li class="contact-row">
+                <div class="contact-meta"><span class="contact-name">隨隊指導老師</span><span class="contact-phone">0912-345-678</span></div>
+                <a href="tel:0912345678" class="call-btn">撥打</a>
+            </li>
+            <li class="contact-row">
+                <div class="contact-meta"><span class="contact-name">隨隊隊長 (總聯絡人)</span><span class="contact-phone">0987-654-321</span></div>
+                <a href="tel:0987654321" class="call-btn">撥打</a>
+            </li>
+            <li class="contact-row">
+                <div class="contact-meta"><span class="contact-name">山打根住宿旅館櫃檯</span><span class="contact-phone">+60-89-XXXXXX</span></div>
+                <a href="tel:+6089XXXXXX" class="call-btn">撥打</a>
+            </li>
+            <li class="contact-row">
+                <div class="contact-meta"><span class="contact-name">駐馬來西亞台北辦事處</span><span class="contact-phone">+60-12-300-9469</span></div>
+                <a href="tel:+60123009469" class="call-btn">撥打</a>
+            </li>
+        </ul>
+    </div>
 
-            document.getElementById('welcome-message').innerText = `🌸 歡迎，${currentMember}！這是你的個人清單：`;
-            
-            const container = document.getElementById('checklist-container');
-            const fullList = [...commonItems, ...(memberChecklists[currentMember] || [])];
-            
-            let htmlContent = "";
-            fullList.forEach(item => {
-                htmlContent += `
-                    <div class="checklist-item" onclick="toggleItem(this)">
-                        <input type="checkbox">
-                        <span>${item}</span>
-                    </div>
-                `;
+    <div class="section-box">
+        <div class="section-title">📅 每日大隊行程與地點 · Schedule</div>
+        <div class="date-scroll" id="dateScroll"></div>
+        <div id="itineraryContent" style="min-height: 60px;"></div>
+    </div>
+
+    <div class="section-box">
+        <div class="section-title">🎒 我的專屬行李檢查 (自動存檔) · Packing</div>
+        <div id="todoList"></div>
+    </div>
+</div>
+
+<script>
+    // 💡 全團資料庫：在這裡補齊大家的個人資訊
+    const teamDatabase = {
+        "Bubble": {
+            group: "總召",
+            lessonName: "衛生教育－正確刷牙與潔牙大賽",
+            lessonUrl: "https://drive.google.com/your-lesson-link-1",
+            packing: [
+                "護照正本、MDAC 入境卡憑證檔案",
+                "隨隊公費與緊急備用現鈔",
+                "全隊公用教具物資點收箱清單",
+                "大隊牙刷、牙膏物資(確認裝箱)",
+                "隨身常備藥品、強效防蚊液",
+                "英規轉接頭、行動電源"
+            ]
+        },
+        "小美": {
+            group: "美宣組 · 隊員",
+            roommate: "小華、香香 (105號房)",
+            lessonName: "文化采風闖關－台灣童玩體驗",
+            lessonUrl: "https://drive.google.com/your-lesson-link-2",
+            packing: [
+                "護照正本、MDAC 入境卡憑證檔案",
+                "個人負責教案道具(竹蜻蜓、黑板畫紙)",
+                "美宣備用文具袋(麥克筆、剪刀、大膠帶)",
+                "出發當天團服、名牌",
+                "防蚊液、隨身防曬、常用私人藥品",
+                "英規轉接頭、行動電源"
+            ]
+        },
+        "default": {
+            group: "未分配組別",
+            roommate: "現場配合總務分配",
+            lessonName: "大會基本服務教案協助",
+            lessonUrl: "#",
+            packing: [
+                "護照正本（效期6個月以上）",
+                "馬來西亞 MDAC 電子入境卡憑證",
+                "第一天團服 / 志工服 / 名牌",
+                "個人常備健保藥品、強效防蚊液",
+                "英規轉接頭、行動電源（不可托運）"
+            ]
+        }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentName = urlParams.get('name') || localStorage.getItem('user_name') || '隊員';
+    const myData = teamDatabase[currentName] || teamDatabase["default"];
+
+    document.getElementById('userNameBadge').innerText = currentName;
+
+    // 渲染個人資訊區
+    function initPersonalInfo() {
+        const infoGrid = document.getElementById('personalInfoGrid');
+        infoGrid.innerHTML = `
+            <div class="info-item"><strong>我的服務學習分組</strong>${myData.group}</div>
+            <div class="info-item"><strong>我的家訪分組</strong>${myData.group}</div>
+            <div class="info-item full-width">
+                <strong>負責主授教案</strong>${myData.lessonName}
+                ${myData.lessonUrl !== '#' ? `<br><a href="${myData.lessonUrl}" target="_blank" class="download-link">📁 查看/備份教案檔案</a>` : ''}
+            </div>
+        `;
+    }
+
+    // 渲染行李檢查表
+    function initPackingList() {
+        const listContainer = document.getElementById('todoList');
+        listContainer.innerHTML = myData.packing.map((text, idx) => {
+            const storageKey = `${currentName}_chk_${idx}`;
+            const savedState = localStorage.getItem(storageKey) === 'true' ? 'checked' : '';
+            return `
+                <label class="check-item">
+                    <input type="checkbox" id="${storageKey}" ${savedState}>
+                    <span>${text}</span>
+                </label>
+            `;
+        }).join('');
+
+        listContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                localStorage.setItem(e.target.id, e.target.checked);
             });
-            container.innerHTML = htmlContent;
-        };
+        });
+    }
 
-        // 3. 登出功能
-        function logout() {
-            localStorage.removeItem('tour_member_name');
-            window.location.href = 'index.html';
-        }
+    function handleLogout() {
+        localStorage.removeItem('user_name');
+        window.location.href = 'index.html';
+    }
 
-        // 4. 其他頁面切換控制
-        function toggleItem(element) {
-            const checkbox = element.querySelector('input[type="checkbox"]');
-            if (event.target !== checkbox) { checkbox.checked = !checkbox.checked; }
-            if (checkbox.checked) { element.classList.add('checked'); } 
-            else { element.classList.remove('checked'); }
-        }
+    // 大隊行程資料
+    const scheduleData = [
+        { date: "06/30", day: "二", itinerary: ["抵達桃園國際機場", "前往吉隆坡國際機場"], location: "桃園國際機場" },
+        { date: "07/01", day: "三", itinerary: ["前往山打根", "午餐", "前往山打根無國籍學習中心相見歡"], location: "吉隆坡國際機場 / 山打根學習中心" },
+        { date: "07/02", day: "四", itinerary: ["服務學習 / 家訪學生家"], location: "山打根學習中心" },
+        { date: "07/03", day: "五", itinerary: ["服務學習"], location: "山打根學習中心" },
+        { date: "07/04", day: "六", itinerary: ["配合牙科服務（半天）衛教服務"], location: "山打根學習中心" },
+        { date: "07/05", day: "日", itinerary: ["文化采風"], location: "山打根" },
+        { date: "07/06", day: "一", itinerary: ["服務學習 / 家訪學生家"], location: "山打根學習中心" },
+        { date: "07/07", day: "二", itinerary: ["服務學習 & 悅幼幼兒園（不確定）"], location: "山打根學習中心 / 悅幼幼兒園" },
+        { date: "07/08", day: "三", itinerary: ["山打根育源獨立中學（闖關活動）"], location: "山打根育源獨立中學" },
+        { date: "07/09", day: "四", itinerary: ["服務陪伴（圓緣）分早上和下午班"], location: "山打根學習中心" },
+        { date: "07/10", day: "五", itinerary: ["賦歸"], location: "吉隆坡國際機場" }
+    ];
 
-        function switchDay(index) {
-            const buttons = document.querySelectorAll('.tab-btn');
-            const contents = document.querySelectorAll('.day-content');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            contents.forEach(content => content.classList.remove('active'));
-            buttons[index].classList.add('active');
-            contents[index].classList.add('active');
+    function initSchedule() {
+        const scrollContainer = document.getElementById('dateScroll');
+        scheduleData.forEach((item, index) => {
+            const btn = document.createElement('button');
+            btn.className = `date-btn ${index === 0 ? 'active' : ''}`;
+            btn.innerText = `${item.date} (${item.day})`;
+            btn.addEventListener('click', () => renderContent(index, btn));
+            scrollContainer.appendChild(btn);
+        });
+        renderContent(0);
+    }
+
+    function renderContent(index, clickedBtn = null) {
+        if(clickedBtn) {
+            document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+            clickedBtn.classList.add('active');
         }
-    </script>
+        const data = scheduleData[index];
+        document.getElementById('itineraryContent').innerHTML = `
+            ${data.itinerary.map(i => `<div class="itinerary-item">${i}</div>`).join('')}
+            <div class="location-tag">📍 地點：${data.location}</div>
+        `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initPersonalInfo();
+        initPackingList();
+        initSchedule();
+    });
+</script>
 </body>
 </html>
